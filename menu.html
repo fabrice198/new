@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Restaurant Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-container">
+    <div class="logo">
+      <img src="logo.png" alt="Smart Restaurant Logo">
+      <h1>SMART RESTAURANT</h1>
+    </div>
+    <nav class="navigation">
+      <span class="nav-title">Explore:</span>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </div>
+</header>
+
+<section class="menu-section">
+  <div class="container">
+    <h2 class="category-title">OUR MENU</h2>
+
+    <!-- FILTER BUTTONS -->
+    <div class="category-buttons">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="food">Food</button>
+      <button class="filter-btn" data-category="drink">Drinks</button>
+    </div>
+    <div class="menu-grid">
+
+<div class="menu-item food">
+  <img src="food 1.png">
+  <h3>Beef Brochette</h3>
+  <p class="price">4,500 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food2.png">
+  <h3>Fried Rice</h3>
+  <p class="price">4,000 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food 3.png">
+  <h3>Chicken Wrap</h3>
+  <p class="price">3,800 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food4.png">
+  <h3>Fish & Chips</h3>
+  <p class="price">6,000 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food5.png">
+  <h3>Spaghetti Bolognese</h3>
+  <p class="price">5,500 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food6.png">
+  <h3>Chicken Wings</h3>
+  <p class="price">4,200 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food7.png">
+  <h3>Club Sandwich</h3>
+  <p class="price">3,500 RWF</p>
+</div>
+
+<div class="menu-item food">
+  <img src="food8 (2).png">
+  <h3>Roasted Goat Meat</h3>
+  <p class="price">7,500 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink5.png">
+  <h3>Passion Juice</h3>
+  <p class="price">2,000 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink6.png">
+  <h3>Mango Juice</h3>
+  <p class="price">2,200 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink7.png">
+  <h3>Mineral Water</h3>
+  <p class="price">800 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink8 (2).png">
+  <h3>Lemonade</h3>
+  <p class="price">1,500 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink9.png">
+  <h3>Cappuccino</h3>
+  <p class="price">2,000 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink10.png">
+  <h3>Hot Chocolate</h3>
+  <p class="price">2,500 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink11 (2).png">
+  <h3>Iced Tea</h3>
+  <p class="price">1,800 RWF</p>
+</div>
+
+<div class="menu-item drink">
+  <img src="drink12.png">
+  <h3>Smoothie</h3>
+  <p class="price">3,000 RWF</p>
+</div>
+
+    </div>
+
+    <button class="btn-print" onclick="window.print()">Print Menu</button>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Smart Restaurant | Contact: 0798831888</p>
+  </div>
+</footer>
+
+<script>const buttons = document.querySelectorAll(".filter-btn");
+const items = document.querySelectorAll(".menu-item");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    // Remove active from all buttons
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const category = button.getAttribute("data-category");
+
+    items.forEach(item => {
+      if (category === "all") {
+        item.style.display = "block";
+      } else if (item.classList.contains(category)) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+
+  });
+});</script>
+
+</body>
+</html>
